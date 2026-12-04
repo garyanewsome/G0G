@@ -50,7 +50,13 @@ private:
 
     void refreshPresetList(const juce::String& selectName = {});
     void stepPreset(int delta);
+    void selectRememberedPreset();
     void promptSavePreset();
+    void showSaveNameDialog(const juce::String& name, const juce::String& message);
+    void confirmOverwrite(const juce::String& existingName);
+    void savePresetAs(const juce::String& name);
+    void showSaveDialog(std::unique_ptr<juce::AlertWindow>,
+                        std::function<void(G0GAudioProcessorEditor&, juce::AlertWindow&, int)> onClose);
 
     G0GAudioProcessor& audioProcessor;
     G0GLookAndFeel lookAndFeel;
@@ -75,6 +81,8 @@ private:
     juce::ComboBox presetBox;
     juce::TextButton prevPresetButton, nextPresetButton, savePresetButton;
     juce::Array<juce::File> userPresetFiles;
+    // Owned here so an open dialog goes away with the editor.
+    std::unique_ptr<juce::AlertWindow> saveDialog;
 
     juce::Rectangle<int> visualizerArea;   // actual pixels
     float uiScale = 1.0f;
