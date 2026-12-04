@@ -97,10 +97,12 @@ target_sources(G0GTests PRIVATE
     Source/PluginEditor.cpp
 )
 target_include_directories(G0GTests PRIVATE Source)
+# Modal loops: the tests pump the message queue to answer the save dialogs.
 target_compile_definitions(G0GTests PRIVATE
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_UNIT_TESTS=0
+    JUCE_MODAL_LOOPS_PERMITTED=1
 )
 target_link_libraries(G0GTests PRIVATE
     juce::juce_audio_utils

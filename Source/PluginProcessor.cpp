@@ -79,6 +79,7 @@ void G0GAudioProcessor::setCurrentProgram(int index) {
     currentProgram = index;
     Presets::applyFactory(*this, index);
     apvts.state.setProperty("presetName", Presets::factory()[static_cast<size_t>(index)].name, nullptr);
+    apvts.state.setProperty("presetIsUser", false, nullptr);
 }
 
 const juce::String G0GAudioProcessor::getProgramName(int index) {

@@ -91,7 +91,7 @@ $$H(z) = \text{SVF\_LPF}(X(z), f_{\text{cutoff}})$$
 Hover any control title for a plain-English definition. Seven factory presets
 (Classic 808, Long Boom, Distorted 808, Trap Slide, Short Kick, Foldback Growl,
 Pure Sub) are also exposed to the host as programs; your own presets are saved
-as `.g0gpreset` files in `~/Library/Application Support/G0G/Presets/`.
+as `.g0gpreset` files in `~/Library/Application Support/G0G/Presets/`. SAVE starts with the current preset's name and asks before overwriting; factory presets are saved as a copy.
 
 ## Implementation Notes (JUCE Architecture)
 
