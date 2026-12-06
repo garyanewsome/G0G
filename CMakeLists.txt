@@ -10,7 +10,7 @@ endif()
 # Oldest macOS we support (Ventura 13.x). Must be set before project().
 set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Target macOS deployment version" FORCE)
 
-project(G0G VERSION 1.1.2 LANGUAGES C CXX OBJC OBJCXX)
+project(G0G VERSION 1.1.3 LANGUAGES C CXX OBJC OBJCXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -33,7 +33,7 @@ FetchContent_MakeAvailable(JUCE)
 
 # Add the G0G audio plugin target
 juce_add_plugin(G0G
-    VERSION "1.1.2"
+    VERSION "1.1.3"
     COMPANY_NAME "Gary A. Newsome"
     COMPANY_COPYRIGHT "Gary A. Newsome"
     BUNDLE_ID "com.garyanewsome.G0G"
